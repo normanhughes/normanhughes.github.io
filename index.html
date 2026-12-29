@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Norman Hughes · DevOps e SRE</title>
+<meta name="description" content="Experiência e projetos de Norman Hughes, engenheiro DevOps sênior e SRE: AWS, Kubernetes, Terraform, CI/CD e observabilidade.">
+<meta name="theme-color" content="#0d1117">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://normanhughes.github.io/">
+<meta property="og:title" content="Norman Hughes · DevOps e SRE">
+<meta property="og:description" content="AWS, Kubernetes, Terraform, CI/CD e observabilidade para bancos, seguradoras, telecom e SaaS.">
+<link rel="canonical" href="https://normanhughes.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d1117'/%3E%3Cpath d='M8 11l6 5-6 5M17 22h8' fill='none' stroke='%2300e676' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0d1117; --panel:#161b22; --deep:#010409; --line:#30363d;
+  --text:#e6edf3; --muted:#9aa4af;
+  --accent:#00e676; --accent-hi:#69f0ae; --glow:0,230,118; --path:#58a6ff;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:5rem; }
+body { margin:0; color:var(--text); background:var(--bg) radial-gradient(#1b222b 1px,transparent 1px) 0 0/24px 24px; font:1.05rem/1.6 "Figtree",system-ui,sans-serif; }
+h1,h2,h3 { margin:0; font-family:var(--mono); line-height:1.25; }
+p,ul,ol,dl,dd { margin:0; padding:0; }
+ul,ol { list-style:none; }
+a { color:inherit; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:4px; }
+.wrap { max-width:940px; margin:0 auto; padding:0 1.5rem; }
+section { padding:3.5rem 0; }
+h2 { font-size:1.5rem; margin-bottom:1.75rem; }
+h2::before { content:"~/"; color:var(--accent); text-shadow:0 0 12px rgba(var(--glow),.6); }
+.intro { color:var(--muted); max-width:65ch; margin:-.75rem 0 1.75rem; }
+
+nav { position:sticky; top:0; z-index:5; background:rgba(13,17,23,.94); border-bottom:1px solid var(--line); font:.9rem var(--mono); }
+nav .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5rem 1.25rem; padding-top:.9rem; padding-bottom:.9rem; }
+nav a { text-decoration:none; }
+.brand { font-weight:700; }
+.brand b { color:var(--accent); }
+.links { display:flex; flex-wrap:wrap; gap:.3rem 1.1rem; }
+.links a { color:var(--muted); }
+.links a:hover { color:var(--accent); }
+
+.hero { padding:4rem 0 2rem; }
+h1 { font-size:clamp(2.3rem,7vw,4rem); letter-spacing:-.03em; text-shadow:0 0 28px rgba(var(--glow),.3); }
+.role { margin:.6rem 0 1.25rem; color:var(--accent); font:500 1.05rem var(--mono); }
+.lead { max-width:62ch; margin-bottom:1.5rem; }
+.actions { display:flex; flex-wrap:wrap; gap:.7rem; }
+.btn { padding:.7rem 1.2rem; border:1px solid var(--accent); border-radius:6px; background:var(--accent); color:#00210f; font:500 .95rem var(--mono); text-decoration:none; box-shadow:0 0 18px rgba(var(--glow),.3); }
+.btn:hover { background:var(--accent-hi); border-color:var(--accent-hi); }
+.btn.ghost { background:transparent; color:var(--text); border-color:var(--line); box-shadow:none; }
+.btn.ghost:hover { color:var(--accent); border-color:var(--accent); }
+
+.term { margin-top:2.5rem; overflow:hidden; background:var(--deep); border:1px solid var(--line); border-radius:8px; box-shadow:0 0 30px rgba(var(--glow),.08); }
+.term-bar { padding:.5rem .9rem; background:var(--panel); border-bottom:1px solid var(--line); color:var(--muted); font:.8rem var(--mono); }
+.term-body { padding:1.1rem 1.3rem 1.3rem; font:.9rem/1.75 var(--mono); }
+.term-body > * { overflow-wrap:anywhere; }
+.out { white-space:pre-wrap; margin-bottom:.5rem; }
+.u,.ok { color:var(--accent); } .p { color:var(--path); } .m { color:var(--muted); }
+.cursor { display:inline-block; width:.6em; height:1.1em; background:var(--accent); vertical-align:text-bottom; animation:blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity:0; } }
+
+.log { padding-left:1.5rem; border-left:2px solid var(--line); }
+.log > li { position:relative; padding-bottom:2.25rem; }
+.log > li:last-child { padding-bottom:0; }
+.log > li::before { content:""; position:absolute; left:-1.95rem; top:.4rem; width:10px; height:10px; border:2px solid var(--accent); border-radius:50%; background:var(--bg); }
+.when { color:var(--accent); font:500 .85rem var(--mono); }
+.log h3 { font-size:1.1rem; margin:.15rem 0; }
+.job { color:var(--muted); margin-bottom:.6rem; }
+.pts li { position:relative; padding-left:1.2rem; margin-bottom:.35rem; max-width:70ch; }
+.pts li::before { content:"›"; position:absolute; left:0; color:var(--accent); font-family:var(--mono); }
+.log a { color:var(--accent); }
+
+.cards { display:grid; gap:1rem; }
+.card { padding:1.6rem; background:var(--panel); border:1px solid var(--line); border-radius:8px; }
+.card h3 { font-size:1.1rem; color:var(--accent); }
+.card .job { margin:.25rem 0 .9rem; font-size:.95rem; }
+.tags { display:flex; flex-wrap:wrap; gap:.35rem .9rem; margin-top:1rem; color:var(--muted); font:.8rem var(--mono); }
+.tags li::before { content:"#"; color:var(--accent); }
+
+.rows > div { display:grid; grid-template-columns:10.5rem 1fr; gap:1rem; padding:.8rem 0; border-bottom:1px solid var(--line); }
+.rows > div:first-child { border-top:1px solid var(--line); }
+.rows dt { color:var(--accent); font:.85rem/1.9 var(--mono); }
+.sub { margin:2.5rem 0 1rem; font-size:1rem; font-weight:500; color:var(--muted); }
+
+footer { padding:2rem 0 3rem; border-top:1px solid var(--line); color:var(--muted); font:.85rem var(--mono); }
+@media (max-width:640px) {
+  html { scroll-padding-top:7rem; }
+  .rows > div { grid-template-columns:1fr; gap:.2rem; }
+  .card { padding:1.25rem; }
+}
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .cursor { animation:none; } }
+@media print { nav,.actions,.term { display:none; } }
+</style>
+</head>
+<body>
+<nav aria-label="Principal">
+  <div class="wrap">
+    <a class="brand" href="#top"><b>norman@sre</b>:~$</a>
+    <div class="links"><a href="#experiencia">./experiencia</a><a href="#projetos">./projetos</a><a href="#competencias">./competencias</a><a href="#contato">./contato</a></div>
+  </div>
+</nav>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <h1>Norman Hughes</h1>
+      <p class="role">&gt; DevOps Sênior · SRE · AWS</p>
+      <p class="lead">Mais de 18 anos em TI. Projeto e opero infraestrutura em nuvem para bancos, seguradoras, telecom, empresas de IA e SaaS, dos módulos Terraform e pipelines aos alertas de plantão e runbooks.</p>
+      <div class="actions">
+        <a class="btn" href="#experiencia">Ver experiência</a>
+        <a class="btn ghost" href="#projetos">Ver projetos</a>
+      </div>
+      <div class="term">
+        <div class="term-bar">norman@sre ~</div>
+        <div class="term-body" id="term">
+          <div class="line"><span class="u">norman@sre</span>:<span class="p">~</span>$ <span class="cmd">systemctl status norman</span></div>
+          <div class="out"><span class="ok">●</span> norman.service - Engenheiro DevOps e SRE
+  Active: <span class="ok">active (running)</span>
+  Local:  Barra Velha, SC <span class="m">(remoto)</span>
+  Certs:  AWS Solutions Architect – Associate</div>
+          <div class="line"><span class="u">norman@sre</span>:<span class="p">~</span>$ <span class="cmd">ls projetos/</span></div>
+          <div class="out">operadora-celular/  seguradora/  banco/</div>
+          <div class="line"><span class="u">norman@sre</span>:<span class="p">~</span>$ <span class="cmd"></span><span class="cursor"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experiencia">
+    <div class="wrap">
+      <h2>experiencia</h2>
+      <ol class="log">
+        <li>
+          <p class="when">jun 2025 – ago 2026</p>
+          <h3>Empresa de IA e dados</h3>
+          <p class="job">Engenheiro DevOps · remoto</p>
+          <ul class="pts">
+            <li>Gerenciei e protegi um ambiente AWS multi-conta com Organizations, IAM e Security Hub.</li>
+            <li>Projetei arquiteturas com serviços AWS de IA e Data Analytics.</li>
+            <li>Provisionei a infraestrutura com Terraform e otimizei os pipelines de CI/CD.</li>
+            <li>Cuidei do monitoramento com CloudWatch, ELK e Prometheus/Grafana, e respondi a incidentes de segurança.</li>
+            <li>Atuei em conformidade, auditoria e redução de custos na AWS (FinOps).</li>
+          </ul>
+        </li>
+        <li>
+          <p class="when">nov 2021 – set 2025</p>
+          <h3>Empresa de TI</h3>
+          <p class="job">Site Reliability Engineer · remoto</p>
+          <ul class="pts">
+            <li>Atuei como SRE em três clientes de grande porte: uma operadora de celular, uma seguradora e um banco. Os detalhes estão em <a href="#projetos">projetos</a>.</li>
+            <li>Liderei o time de operações nos últimos 6 meses do projeto da seguradora.</li>
+          </ul>
+        </li>
+        <li>
+          <p class="when">jun 2021 – nov 2021</p>
+          <h3>Varejo e e-grocery</h3>
+          <p class="job">Engenheiro DevOps · remoto</p>
+          <ul class="pts">
+            <li>Gerenciei a infraestrutura AWS multi-conta com Terraform e apliquei análises de FinOps.</li>
+            <li>Automatizei o CI/CD com GitLab CI e Jenkins.</li>
+            <li>Implementei observabilidade com Elastic Stack.</li>
+          </ul>
+        </li>
+        <li>
+          <p class="when">mar 2020 – jun 2021</p>
+          <h3>SaaS jurídico</h3>
+          <p class="job">Especialista DevOps · Joinville, SC</p>
+          <ul class="pts">
+            <li>Administrei os sistemas de produção e desenvolvimento na AWS e automatizei a infraestrutura com Terraform.</li>
+            <li>Gerenciei pipelines no Jenkins e automatizei rotinas manuais.</li>
+            <li>Monitorei e otimizei aplicações Java e homologuei novas ferramentas.</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="projetos">
+    <div class="wrap">
+      <h2>projetos</h2>
+      <p class="intro">Projetos em clientes de grande porte, onde atuei como Site Reliability Engineer.</p>
+      <div class="cards">
+        <article class="card">
+          <h3>Operadora de celular</h3>
+          <p class="job">set 2024 – set 2025</p>
+          <ul class="pts">
+            <li>Gerenciei o ambiente AWS multi-conta e sua infraestrutura com Terraform.</li>
+            <li>Implementei observabilidade com Dynatrace e stack LGTM, e otimizei a performance de aplicações Java.</li>
+            <li>Atuei em incidentes de segurança e na resposta a vulnerabilidades.</li>
+            <li>Conduzi melhorias de arquitetura com base no Well-Architected Framework e análises de FinOps.</li>
+          </ul>
+          <ul class="tags"><li>aws</li><li>terraform</li><li>dynatrace</li><li>lgtm</li><li>java</li><li>finops</li></ul>
+        </article>
+        <article class="card">
+          <h3>Seguradora / financeira</h3>
+          <p class="job">fev 2023 – set 2024</p>
+          <ul class="pts">
+            <li>Operei a infraestrutura AWS de movimentação financeira e apoiei a certificação PCI-DSS.</li>
+            <li>Liderei o time de operações nos últimos 6 meses do projeto.</li>
+            <li>Cuidei da observabilidade e do APM com Dynatrace, OpenSearch e Grafana.</li>
+            <li>Atuei na prevenção e resposta a incidentes de segurança e apliquei práticas de FinOps.</li>
+          </ul>
+          <ul class="tags"><li>aws</li><li>pci-dss</li><li>terraform</li><li>dynatrace</li><li>opensearch</li><li>grafana</li></ul>
+        </article>
+        <article class="card">
+          <h3>Banco</h3>
+          <p class="job">Integrações de cartões e benefícios · nov 2021 – fev 2023</p>
+          <ul class="pts">
+            <li>Fui responsável pelo CI/CD das integrações com cartões white label.</li>
+            <li>Provisionei infraestrutura com Terraform e gerenciei o API Gateway.</li>
+            <li>Cuidei da observabilidade com Elastic Stack e liderei a resposta a incidentes e os post-mortems.</li>
+          </ul>
+          <ul class="tags"><li>ci-cd</li><li>aws</li><li>terraform</li><li>api-gateway</li><li>elastic-stack</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="competencias">
+    <div class="wrap">
+      <h2>competencias</h2>
+      <dl class="rows">
+        <div><dt>nuvem</dt><dd>AWS (ECS/Fargate, EKS, Lambda, VPC, RDS, Aurora, MSK, Transit Gateway, CloudFront), GCP, DigitalOcean</dd></div>
+        <div><dt>containers</dt><dd>Docker, Kubernetes, Amazon ECS</dd></div>
+        <div><dt>iac</dt><dd>Terraform, AWS CloudFormation</dd></div>
+        <div><dt>ci/cd</dt><dd>GitHub Actions, GitLab CI, Jenkins</dd></div>
+        <div><dt>observabilidade</dt><dd>Dynatrace, Grafana/LGTM, Prometheus, CloudWatch, OpenSearch, Elastic Stack, New Relic, Datadog, Zabbix</dd></div>
+        <div><dt>dados</dt><dd>PostgreSQL, MySQL, DocumentDB, MongoDB, DynamoDB, Redis</dd></div>
+        <div><dt>segurança</dt><dd>IAM, Security Hub, WAF, PCI-DSS, correção de CVEs</dd></div>
+        <div><dt>automação</dt><dd>Bash, Python, operações assistidas por IA (Claude Code, MCP)</dd></div>
+      </dl>
+      <h3 class="sub">Certificações e formação</h3>
+      <dl class="rows">
+        <div><dt>aws</dt><dd>Solutions Architect – Associate (2024, válida até 2027) e Cloud Practitioner (2022)</dd></div>
+        <div><dt>aws partner</dt><dd>Technical (2023), Sales (2023), Cloud Economics (2024) e Generative AI Essentials (2024)</dd></div>
+        <div><dt>outras</dt><dd>Datadog Foundation (2025), AWS Educate: Introduction to Generative AI (2025) e Security Champions (2023)</dd></div>
+        <div><dt>formação</dt><dd>Bacharelado em Sistemas de Informação, UNIVILLE (2015 – 2017)</dd></div>
+        <div><dt>idiomas</dt><dd>Português (nativo), inglês (intermediário) e espanhol (básico)</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="contato">
+    <div class="wrap">
+      <h2>contato</h2>
+      <div class="actions">
+        <a class="btn" href="https://www.linkedin.com/in/normanhughes/">LinkedIn</a>
+        <a class="btn ghost" href="mailto:normanedgard@hotmail.com">E-mail</a>
+        <a class="btn ghost" href="https://github.com/normanhughes">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 Norman Hughes</div></footer>
+
+<script>
+// Digita os comandos do terminal; sem JS ou com movimento reduzido, o texto já está na página.
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const rows = [...document.getElementById('term').children];
+  rows.forEach(r => { r.style.visibility = 'hidden'; });
+  const wait = ms => new Promise(done => setTimeout(done, ms));
+  (async () => {
+    for (const row of rows) {
+      const cmd = row.querySelector('.cmd');
+      const text = cmd ? cmd.textContent : '';
+      if (text) cmd.textContent = '';
+      row.style.visibility = 'visible';
+      for (const ch of text) { cmd.textContent += ch; await wait(45); }
+      await wait(250);
+    }
+  })();
+})();
+</script>
+</body>
+</html>
